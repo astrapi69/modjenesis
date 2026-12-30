@@ -1,10 +1,4 @@
 dependencies {
-    testImplementation libs.silly.io
-    testImplementation libs.file.worker
-    testImplementation libs.throwable
-    testImplementation libs.gradle.migration.data
-    testImplementation libs.commons.text
-    // Note: use of bundles...
-    testImplementation libs.bundles.unit.testing
+    testImplementation libs.junit.jupiter
     testRuntimeOnly libs.junit.platform.launcher
 }
