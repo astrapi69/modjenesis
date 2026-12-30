@@ -24,7 +24,6 @@ import io.github.astrapi69.modjenesis.ObjenesisException;
 import io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.annotations.Instantiator;
 import io.github.astrapi69.modjenesis.instantiator.annotations.Typology;
-import io.github.astrapi69.modjenesis.instantiator.util.ClassUtils;
 
 /**
  * Instantiates a class by grabbing the no args constructor and calling Constructor.newInstance().
@@ -41,23 +40,11 @@ public class ConstructorInstantiator<T> implements ObjectInstantiator<T>
 
 	protected Constructor<T> constructor;
 
-	private final Class<T> type;
-	private Object[] initArgs;
-
-	public ConstructorInstantiator(Class<T> type, Object... initArgs)
+	public ConstructorInstantiator(Class<T> type)
 	{
 		try
 		{
-			this.type = type;
-			this.initArgs = initArgs;
-			if (initArgs != null && 0 < initArgs.length)
-			{
-				constructor = type.getDeclaredConstructor(ClassUtils.getParameterTypes(initArgs));
-			}
-			else
-			{
-				constructor = type.getDeclaredConstructor((Class<?>[])null);
-			}
+			constructor = type.getDeclaredConstructor((Class<?>[])null);
 		}
 		catch (Exception e)
 		{
@@ -65,19 +52,11 @@ public class ConstructorInstantiator<T> implements ObjectInstantiator<T>
 		}
 	}
 
-	public T newInstance(Object... initArgs)
+	public T newInstance()
 	{
 		try
 		{
-			if (initArgs != null && 0 < initArgs.length)
-			{
-				if (this.initArgs == null || !this.initArgs.equals(initArgs))
-				{
-					constructor = this.type
-						.getDeclaredConstructor(ClassUtils.getParameterTypes(initArgs));
-				}
-			}
-			return constructor.newInstance(initArgs);
+			return constructor.newInstance((Object[])null);
 		}
 		catch (Exception e)
 		{

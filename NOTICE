@@ -11,8 +11,7 @@ What Asterios Raptis changed since 2023-11-02:
 - the classes are in the package io.github.astrapi69.modjenesis instead of
   org.objenesis
 - modjenesis is a Java module with the name modjenesis.main
-- the methods that make an object or an instantiator take the arguments of the
-  constructor, as an optional array
+- the instantiators that only forward to the library objenesis-exotic are left out
 - the source is formatted in another way
 
 The notice of Objenesis, as its release 3.3 carries it:

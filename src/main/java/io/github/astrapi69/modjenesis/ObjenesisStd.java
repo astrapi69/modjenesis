@@ -18,11 +18,11 @@
  */
 package io.github.astrapi69.modjenesis;
 
-import io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator;
 import io.github.astrapi69.modjenesis.strategy.StdInstantiatorStrategy;
 
 /**
- * Objenesis implementation using the {@link StdInstantiatorStrategy}.
+ * Objenesis implementation using the
+ * {@link io.github.astrapi69.modjenesis.strategy.StdInstantiatorStrategy}.
  * 
  * @author Henri Tremblay
  */
@@ -30,7 +30,8 @@ public class ObjenesisStd extends ObjenesisBase
 {
 
 	/**
-	 * Default constructor using the {@link StdInstantiatorStrategy}
+	 * Default constructor using the
+	 * {@link io.github.astrapi69.modjenesis.strategy.StdInstantiatorStrategy}
 	 */
 	public ObjenesisStd()
 	{
@@ -38,11 +39,13 @@ public class ObjenesisStd extends ObjenesisBase
 	}
 
 	/**
-	 * Instance using the {@link StdInstantiatorStrategy} with or without caching
-	 * {@link ObjectInstantiator}s
+	 * Instance using the {@link io.github.astrapi69.modjenesis.strategy.StdInstantiatorStrategy}
+	 * with or without caching
+	 * {@link io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator}s
 	 * 
 	 * @param useCache
-	 *            If {@link ObjectInstantiator}s should be cached
+	 *            If {@link io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator}s should
+	 *            be cached
 	 */
 	public ObjenesisStd(boolean useCache)
 	{

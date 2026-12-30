@@ -96,7 +96,7 @@ public class ObjenesisTest
 
 class MyStrategy implements InstantiatorStrategy
 {
-	public <T> ObjectInstantiator<T> newInstantiatorOf(Class<T> type, Object... initArgs)
+	public <T> ObjectInstantiator<T> newInstantiatorOf(Class<T> type)
 	{
 		return null;
 	}

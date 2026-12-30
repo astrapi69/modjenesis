@@ -64,7 +64,7 @@ public class AndroidSerializationInstantiator<T> implements ObjectInstantiator<T
 		}
 	}
 
-	public T newInstance(Object... initArgs)
+	public T newInstance()
 	{
 		try
 		{

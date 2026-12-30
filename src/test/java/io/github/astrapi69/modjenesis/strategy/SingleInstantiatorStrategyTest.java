@@ -16,15 +16,12 @@
 package io.github.astrapi69.modjenesis.strategy;
 
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import io.github.astrapi69.modjenesis.ObjenesisBase;
-import io.github.astrapi69.modjenesis.ObjenesisException;
 import io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.basic.ConstructorInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.basic.NewInstanceInstantiator;
@@ -43,8 +40,8 @@ class SingleInstantiatorStrategyTest
 	}
 
 	@ParameterizedTest
-	@ValueSource(classes = { NewInstanceInstantiator.class, SunReflectionFactoryInstantiator.class,
-			UnsafeFactoryInstantiator.class })
+	@ValueSource(classes = { ConstructorInstantiator.class, NewInstanceInstantiator.class,
+			SunReflectionFactoryInstantiator.class, UnsafeFactoryInstantiator.class })
 	@DisplayName("an object is made with the instantiator it was given")
 	void anObjectIsMade(final Class<? extends ObjectInstantiator<?>> instantiator)
 	{
@@ -52,15 +49,5 @@ class SingleInstantiatorStrategyTest
 
 		assertInstanceOf(instantiator, objenesis.getInstantiatorOf(Simple.class));
 		assertInstanceOf(Simple.class, objenesis.newInstance(Simple.class));
-	}
-
-	@Test
-	@DisplayName("the instantiator that calls a constructor is refused, since its own takes the arguments too")
-	void theConstructorInstantiatorIsRefused()
-	{
-		ObjenesisException thrown = assertThrows(ObjenesisException.class,
-			() -> new SingleInstantiatorStrategy(ConstructorInstantiator.class));
-
-		assertInstanceOf(NoSuchMethodException.class, thrown.getCause());
 	}
 }

@@ -18,7 +18,6 @@
  */
 package io.github.astrapi69.modjenesis.instantiator.basic;
 
-import io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.annotations.Instantiator;
 import io.github.astrapi69.modjenesis.instantiator.annotations.Typology;
 
@@ -28,7 +27,7 @@ import io.github.astrapi69.modjenesis.instantiator.annotations.Typology;
  * non-public constructors (if the security manager allows it).
  *
  * @author Joe Walnes
- * @see ObjectInstantiator
+ * @see io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator
  */
 @Instantiator(Typology.NOT_COMPLIANT)
 public class AccessibleInstantiator<T> extends ConstructorInstantiator<T>

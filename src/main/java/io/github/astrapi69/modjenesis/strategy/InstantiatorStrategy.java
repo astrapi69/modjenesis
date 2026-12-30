@@ -37,5 +37,5 @@ public interface InstantiatorStrategy
 	 *            Class that will be instantiated
 	 * @return Dedicated instantiator
 	 */
-	<T> ObjectInstantiator<T> newInstantiatorOf(Class<T> type, Object... initArgs);
+	<T> ObjectInstantiator<T> newInstantiatorOf(Class<T> type);
 }

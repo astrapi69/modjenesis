@@ -18,12 +18,15 @@
  */
 package io.github.astrapi69.modjenesis.strategy;
 
+import static io.github.astrapi69.modjenesis.strategy.PlatformDescription.*;
+
 import java.io.NotSerializableException;
 import java.io.Serializable;
 
 import io.github.astrapi69.modjenesis.ObjenesisException;
 import io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.android.AndroidSerializationInstantiator;
+import io.github.astrapi69.modjenesis.instantiator.basic.ObjectInputStreamInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.basic.ObjectStreamClassInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.gcj.GCJSerializationInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.perc.PercSerializationInstantiator;
@@ -53,22 +56,19 @@ public class SerializingInstantiatorStrategy extends BaseInstantiatorStrategy
 	 *
 	 * @param type
 	 *            Class to instantiate
-	 * @param initArgs
-	 *            an optional array of objects to be passed as arguments to the constructor call
 	 * @return The ObjectInstantiator for the class
 	 */
-	public <T> ObjectInstantiator<T> newInstantiatorOf(Class<T> type, Object... initArgs)
+	public <T> ObjectInstantiator<T> newInstantiatorOf(Class<T> type)
 	{
 		if (!Serializable.class.isAssignableFrom(type))
 		{
 			throw new ObjenesisException(new NotSerializableException(type + " not serializable"));
 		}
-		if (PlatformDescription.JVM_NAME.startsWith(PlatformDescription.HOTSPOT)
-			|| PlatformDescription.isThisJVM(PlatformDescription.OPENJDK))
+		if (JVM_NAME.startsWith(HOTSPOT) || PlatformDescription.isThisJVM(OPENJDK))
 		{
 			return new SunReflectionFactorySerializationInstantiator<>(type);
 		}
-		else if (PlatformDescription.JVM_NAME.startsWith(PlatformDescription.DALVIK))
+		else if (JVM_NAME.startsWith(DALVIK))
 		{
 			if (PlatformDescription.isAndroidOpenJDK())
 			{
@@ -76,11 +76,11 @@ public class SerializingInstantiatorStrategy extends BaseInstantiatorStrategy
 			}
 			return new AndroidSerializationInstantiator<>(type);
 		}
-		else if (PlatformDescription.JVM_NAME.startsWith(PlatformDescription.GNU))
+		else if (JVM_NAME.startsWith(GNU))
 		{
 			return new GCJSerializationInstantiator<>(type);
 		}
-		else if (PlatformDescription.JVM_NAME.startsWith(PlatformDescription.PERC))
+		else if (JVM_NAME.startsWith(PERC))
 		{
 			return new PercSerializationInstantiator<>(type);
 		}

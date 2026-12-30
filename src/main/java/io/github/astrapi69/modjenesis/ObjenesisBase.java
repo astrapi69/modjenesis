@@ -79,11 +79,9 @@ public class ObjenesisBase implements Objenesis
 	 *
 	 * @param clazz
 	 *            Class to instantiate
-	 * @param initArgs
-	 *            an optional array of objects to be passed as arguments to the constructor call
 	 * @return New instance of clazz
 	 */
-	public <T> T newInstance(Class<T> clazz, Object... initArgs)
+	public <T> T newInstance(Class<T> clazz)
 	{
 		return getInstantiatorOf(clazz).newInstance();
 	}
@@ -91,16 +89,14 @@ public class ObjenesisBase implements Objenesis
 	/**
 	 * Will pick the best instantiator for the provided class. If you need to create a lot of
 	 * instances from the same class, it is way more efficient to create them from the same
-	 * ObjectInstantiator than calling {@link #newInstance(Class, Object...)}
+	 * ObjectInstantiator than calling {@link #newInstance(Class)}.
 	 *
 	 * @param clazz
 	 *            Class to instantiate
-	 * @param initArgs
-	 *            an optional array of objects to be passed as arguments to the constructor call
 	 * @return Instantiator dedicated to the class
 	 */
 	@SuppressWarnings("unchecked")
-	public <T> ObjectInstantiator<T> getInstantiatorOf(Class<T> clazz, Object... initArgs)
+	public <T> ObjectInstantiator<T> getInstantiatorOf(Class<T> clazz)
 	{
 		if (clazz.isPrimitive())
 		{
@@ -108,12 +104,12 @@ public class ObjenesisBase implements Objenesis
 		}
 		if (cache == null)
 		{
-			return strategy.newInstantiatorOf(clazz, initArgs);
+			return strategy.newInstantiatorOf(clazz);
 		}
 		ObjectInstantiator<?> instantiator = cache.get(clazz.getName());
 		if (instantiator == null)
 		{
-			ObjectInstantiator<?> newInstantiator = strategy.newInstantiatorOf(clazz, initArgs);
+			ObjectInstantiator<?> newInstantiator = strategy.newInstantiatorOf(clazz);
 			instantiator = cache.putIfAbsent(clazz.getName(), newInstantiator);
 			if (instantiator == null)
 			{
