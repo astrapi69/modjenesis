@@ -22,6 +22,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.NotSerializableException;
+import java.io.Serializable;
+import java.lang.reflect.InaccessibleObjectException;
+import java.util.AbstractList;
 
 import org.junit.jupiter.api.Test;
 
@@ -42,6 +45,31 @@ public class SerializingInstantiatorTest
 		ObjenesisException exception = assertThrows(ObjenesisException.class,
 			() -> o.newInstance(Object.class));
 		assertEquals(exception.getCause().getClass(), NotSerializableException.class);
+	}
+
+	@Test
+	public void testConstructorOfTheJdkThatIsNotOpen()
+	{
+		ObjenesisSerializer o = new ObjenesisSerializer();
+		assertThrows(InaccessibleObjectException.class, () -> o.newInstance(NoElements.class));
+	}
+
+	/** Deserialization calls the constructor of the superclass, which is protected */
+	private static class NoElements extends AbstractList<String> implements Serializable
+	{
+		private static final long serialVersionUID = 1L;
+
+		@Override
+		public String get(int index)
+		{
+			throw new IndexOutOfBoundsException(index);
+		}
+
+		@Override
+		public int size()
+		{
+			return 0;
+		}
 	}
 
 }
