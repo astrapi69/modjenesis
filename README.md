@@ -37,6 +37,14 @@ what was changed.
 The releases 1, 1.1 and 1.2 name only the MIT License. What they took over from Objenesis is under the Apache License,
 Version 2.0, in them too.
 
+## How modjenesis follows Objenesis
+
+The classes are the ones of Objenesis, in the state [NOTICE](NOTICE) names, and are not written here.
+`scripts/copy-objenesis.py` copies them from a checkout of Objenesis and changes the package,
+`./gradlew spotlessApply` formats them. An update runs both on the new release, takes over what changed in its tests by
+hand and names the new state in NOTICE. What is modjenesis' own is `module-info.java` and the tests that Objenesis does
+not have.
+
 ## gradle dependency
 
 Replace the variable ${latestVersion} with the current latest version: [![Maven Central](https://img.shields.io/maven-central/v/io.github.astrapi69/modjenesis)](https://central.sonatype.com/artifact/io.github.astrapi69/modjenesis)

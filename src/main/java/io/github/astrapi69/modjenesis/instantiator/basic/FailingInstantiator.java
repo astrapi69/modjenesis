@@ -39,7 +39,7 @@ public class FailingInstantiator<T> implements ObjectInstantiator<T>
 	/**
 	 * @return Always throwing an exception
 	 */
-	public T newInstance(Object... initArgs)
+	public T newInstance()
 	{
 		throw new ObjenesisException("Always failing");
 	}

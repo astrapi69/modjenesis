@@ -18,7 +18,6 @@
  */
 package io.github.astrapi69.modjenesis;
 
-import io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator;
 import io.github.astrapi69.modjenesis.strategy.SerializingInstantiatorStrategy;
 
 /**
@@ -30,7 +29,8 @@ public class ObjenesisSerializer extends ObjenesisBase
 {
 
 	/**
-	 * Default constructor using the {@link SerializingInstantiatorStrategy}
+	 * Default constructor using the
+	 * {@link io.github.astrapi69.modjenesis.strategy.SerializingInstantiatorStrategy}
 	 */
 	public ObjenesisSerializer()
 	{
@@ -38,11 +38,13 @@ public class ObjenesisSerializer extends ObjenesisBase
 	}
 
 	/**
-	 * Instance using the {@link SerializingInstantiatorStrategy} with or without caching
-	 * {@link ObjectInstantiator}s
+	 * Instance using the
+	 * {@link io.github.astrapi69.modjenesis.strategy.SerializingInstantiatorStrategy} with or
+	 * without caching {@link io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator}s
 	 * 
 	 * @param useCache
-	 *            If {@link ObjectInstantiator}s should be cached
+	 *            If {@link io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator}s should
+	 *            be cached
 	 */
 	public ObjenesisSerializer(boolean useCache)
 	{

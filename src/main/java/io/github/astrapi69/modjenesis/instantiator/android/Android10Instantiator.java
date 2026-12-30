@@ -45,7 +45,7 @@ public class Android10Instantiator<T> implements ObjectInstantiator<T>
 		newStaticMethod = getNewStaticMethod();
 	}
 
-	public T newInstance(Object... initArgs)
+	public T newInstance()
 	{
 		try
 		{

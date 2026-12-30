@@ -45,13 +45,11 @@ public final class ObjenesisHelper
 	 *            Type instantiated
 	 * @param clazz
 	 *            Class to instantiate
-	 * @param initArgs
-	 *            an optional array of objects to be passed as arguments to the constructor call
 	 * @return New instance of clazz
 	 */
-	public static <T> T newInstance(Class<T> clazz, Object... initArgs)
+	public static <T> T newInstance(Class<T> clazz)
 	{
-		return OBJENESIS_STD.newInstance(clazz, initArgs);
+		return OBJENESIS_STD.newInstance(clazz);
 	}
 
 	/**
@@ -62,50 +60,43 @@ public final class ObjenesisHelper
 	 *            Type instantiated
 	 * @param clazz
 	 *            Class to instantiate
-	 * @param initArgs
-	 *            an optional array of objects to be passed as arguments to the constructor call
 	 * @return New instance of clazz
 	 */
-	public static <T extends Serializable> T newSerializableInstance(Class<T> clazz,
-		Object... initArgs)
+	public static <T extends Serializable> T newSerializableInstance(Class<T> clazz)
 	{
-		return OBJENESIS_SERIALIZER.newInstance(clazz, initArgs);
+		return OBJENESIS_SERIALIZER.newInstance(clazz);
 	}
 
 	/**
 	 * Will pick the best instantiator for the provided class. If you need to create a lot of
 	 * instances from the same class, it is way more efficient to create them from the same
-	 * ObjectInstantiator than calling {@link #newInstance(Class, Object...)}
+	 * ObjectInstantiator than calling {@link #newInstance(Class)}.
 	 *
 	 * @param <T>
 	 *            Type to instantiate
 	 * @param clazz
 	 *            Class to instantiate
-	 * @param initArgs
-	 *            an optional array of objects to be passed as arguments to the constructor call
 	 * @return Instantiator dedicated to the class
 	 */
-	public static <T> ObjectInstantiator<T> getInstantiatorOf(Class<T> clazz, Object... initArgs)
+	public static <T> ObjectInstantiator<T> getInstantiatorOf(Class<T> clazz)
 	{
-		return OBJENESIS_STD.getInstantiatorOf(clazz, initArgs);
+		return OBJENESIS_STD.getInstantiatorOf(clazz);
 	}
 
 	/**
-	 * Same as {@link #getInstantiatorOf(Class, Object...)} but providing an instantiator emulating
+	 * Same as {@link #getInstantiatorOf(Class)} but providing an instantiator emulating
 	 * ObjectInputStream.readObject behavior.
 	 * 
-	 * @see #newSerializableInstance(Class, Object...)
+	 * @see #newSerializableInstance(Class)
 	 * @param <T>
 	 *            Type to instantiate
 	 * @param clazz
 	 *            Class to instantiate
-	 * @param initArgs
-	 *            an optional array of objects to be passed as arguments to the constructor call
 	 * @return Instantiator dedicated to the class
 	 */
 	public static <T extends Serializable> ObjectInstantiator<T> getSerializableObjectInstantiatorOf(
-		Class<T> clazz, Object... initArgs)
+		Class<T> clazz)
 	{
-		return OBJENESIS_SERIALIZER.getInstantiatorOf(clazz, initArgs);
+		return OBJENESIS_SERIALIZER.getInstantiatorOf(clazz);
 	}
 }

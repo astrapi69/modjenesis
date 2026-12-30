@@ -19,7 +19,6 @@
 package io.github.astrapi69.modjenesis.instantiator.gcj;
 
 import io.github.astrapi69.modjenesis.ObjenesisException;
-import io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.SerializationInstantiatorHelper;
 import io.github.astrapi69.modjenesis.instantiator.annotations.Instantiator;
 import io.github.astrapi69.modjenesis.instantiator.annotations.Typology;
@@ -30,7 +29,7 @@ import io.github.astrapi69.modjenesis.instantiator.annotations.Typology;
  * calling the first non-serializable superclass' no-arg constructor.
  *
  * @author Leonardo Mesquita
- * @see ObjectInstantiator
+ * @see io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator
  */
 @Instantiator(Typology.SERIALIZATION)
 public class GCJSerializationInstantiator<T> extends GCJInstantiatorBase<T>
@@ -44,7 +43,7 @@ public class GCJSerializationInstantiator<T> extends GCJInstantiatorBase<T>
 	}
 
 	@Override
-	public T newInstance(Object... initArgs)
+	public T newInstance()
 	{
 		try
 		{

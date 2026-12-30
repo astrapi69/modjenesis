@@ -41,7 +41,7 @@ import io.github.astrapi69.modjenesis.instantiator.annotations.Typology;
  * completely different class.
  *
  * @author Leonardo Mesquita
- * @see ObjectInstantiator
+ * @see io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator
  */
 @Instantiator(Typology.SERIALIZATION)
 public class ObjectInputStreamInstantiator<T> implements ObjectInstantiator<T>
@@ -195,7 +195,7 @@ public class ObjectInputStreamInstantiator<T> implements ObjectInstantiator<T>
 	}
 
 	@SuppressWarnings("unchecked")
-	public T newInstance(Object... initArgs)
+	public T newInstance()
 	{
 		try
 		{

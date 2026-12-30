@@ -67,7 +67,7 @@ public class ObjectStreamClassInstantiator<T> implements ObjectInstantiator<T>
 	}
 
 	@SuppressWarnings("unchecked")
-	public T newInstance(Object... initArgs)
+	public T newInstance()
 	{
 
 		try

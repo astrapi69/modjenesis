@@ -65,11 +65,11 @@ public class SunReflectionFactorySerializationInstantiator<T> implements ObjectI
 		mungedConstructor.setAccessible(true);
 	}
 
-	public T newInstance(Object... initArgs)
+	public T newInstance()
 	{
 		try
 		{
-			return mungedConstructor.newInstance(initArgs);
+			return mungedConstructor.newInstance((Object[])null);
 		}
 		catch (Exception e)
 		{

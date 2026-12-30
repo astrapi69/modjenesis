@@ -18,8 +18,6 @@
  */
 package io.github.astrapi69.modjenesis.instantiator.util;
 
-import java.lang.reflect.InvocationTargetException;
-
 import io.github.astrapi69.modjenesis.ObjenesisException;
 
 /**
@@ -84,37 +82,16 @@ public final class ClassUtils
 		}
 	}
 
-	public static <T> T newInstance(Class<T> clazz, Object... initArgs)
+	@SuppressWarnings("deprecation")
+	public static <T> T newInstance(Class<T> clazz)
 	{
 		try
 		{
-			return clazz.getDeclaredConstructor(getParameterTypes(initArgs)).newInstance(initArgs);
+			return clazz.newInstance();
 		}
-		catch (InstantiationException | IllegalAccessException | NoSuchMethodException
-			| InvocationTargetException e)
+		catch (InstantiationException | IllegalAccessException e)
 		{
 			throw new ObjenesisException(e);
 		}
-	}
-
-	/**
-	 * Get an {@link Class} object array of the given {@link Object} array
-	 *
-	 * @param parameterTypes
-	 *            the parameter types
-	 * @return the {@link Class} object array
-	 */
-	public static Class<?>[] getParameterTypes(Object... parameterTypes)
-	{
-		if (parameterTypes == null || parameterTypes.length == 0)
-		{
-			return new Class<?>[] { };
-		}
-		Class<?>[] parameterTypeClasses = new Class[parameterTypes.length];
-		for (int i = 0; i < parameterTypes.length; i++)
-		{
-			parameterTypeClasses[i] = parameterTypes[i].getClass();
-		}
-		return parameterTypeClasses;
 	}
 }

@@ -21,7 +21,6 @@ package io.github.astrapi69.modjenesis.instantiator.gcj;
 import java.lang.reflect.InvocationTargetException;
 
 import io.github.astrapi69.modjenesis.ObjenesisException;
-import io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.annotations.Instantiator;
 import io.github.astrapi69.modjenesis.instantiator.annotations.Typology;
 
@@ -30,7 +29,7 @@ import io.github.astrapi69.modjenesis.instantiator.annotations.Typology;
  * work on GCJ JVMs. This instantiator will not call any constructors.
  *
  * @author Leonardo Mesquita
- * @see ObjectInstantiator
+ * @see io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator
  */
 @Instantiator(Typology.STANDARD)
 public class GCJInstantiator<T> extends GCJInstantiatorBase<T>
@@ -41,7 +40,7 @@ public class GCJInstantiator<T> extends GCJInstantiatorBase<T>
 	}
 
 	@Override
-	public T newInstance(Object... initArgs)
+	public T newInstance()
 	{
 		try
 		{

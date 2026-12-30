@@ -41,9 +41,9 @@ public class NewInstanceInstantiator<T> implements ObjectInstantiator<T>
 		this.type = type;
 	}
 
-	public T newInstance(Object... initArgs)
+	public T newInstance()
 	{
-		return ClassUtils.newInstance(type, initArgs);
+		return ClassUtils.newInstance(type);
 	}
 
 }

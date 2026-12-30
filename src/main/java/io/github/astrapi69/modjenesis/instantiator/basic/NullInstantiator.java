@@ -38,7 +38,7 @@ public class NullInstantiator<T> implements ObjectInstantiator<T>
 	/**
 	 * @return Always null
 	 */
-	public T newInstance(Object... initArgs)
+	public T newInstance()
 	{
 		return null;
 	}

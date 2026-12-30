@@ -18,10 +18,16 @@
  */
 package io.github.astrapi69.modjenesis.strategy;
 
+import static io.github.astrapi69.modjenesis.strategy.PlatformDescription.*;
+
+import java.io.Serializable;
+
 import io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.android.Android10Instantiator;
 import io.github.astrapi69.modjenesis.instantiator.android.Android17Instantiator;
 import io.github.astrapi69.modjenesis.instantiator.android.Android18Instantiator;
+import io.github.astrapi69.modjenesis.instantiator.basic.AccessibleInstantiator;
+import io.github.astrapi69.modjenesis.instantiator.basic.ObjectInputStreamInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.gcj.GCJInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.perc.PercInstantiator;
 import io.github.astrapi69.modjenesis.instantiator.sun.SunReflectionFactoryInstantiator;
@@ -50,33 +56,30 @@ public class StdInstantiatorStrategy extends BaseInstantiatorStrategy
 	 *
 	 * @param type
 	 *            Class to instantiate
-	 * @param initArgs
-	 *            an optional array of objects to be passed as arguments to the constructor call
 	 * @return The ObjectInstantiator for the class
 	 */
-	public <T> ObjectInstantiator<T> newInstantiatorOf(Class<T> type, Object... initArgs)
+	public <T> ObjectInstantiator<T> newInstantiatorOf(Class<T> type)
 	{
 
-		if (PlatformDescription.isThisJVM(PlatformDescription.HOTSPOT)
-			|| PlatformDescription.isThisJVM(PlatformDescription.OPENJDK))
+		if (PlatformDescription.isThisJVM(HOTSPOT) || PlatformDescription.isThisJVM(OPENJDK))
 		{
 			// The UnsafeFactoryInstantiator would also work. But according to benchmarks, it is 2.5
 			// times slower. So I prefer to use this one
 			return new SunReflectionFactoryInstantiator<>(type);
 		}
-		else if (PlatformDescription.isThisJVM(PlatformDescription.DALVIK))
+		else if (PlatformDescription.isThisJVM(DALVIK))
 		{
 			if (PlatformDescription.isAndroidOpenJDK())
 			{
 				// Starting at Android N which is based on OpenJDK
 				return new UnsafeFactoryInstantiator<>(type);
 			}
-			if (PlatformDescription.ANDROID_VERSION <= 10)
+			if (ANDROID_VERSION <= 10)
 			{
 				// Android 2.3 Gingerbread and lower
 				return new Android10Instantiator<>(type);
 			}
-			if (PlatformDescription.ANDROID_VERSION <= 17)
+			if (ANDROID_VERSION <= 17)
 			{
 				// Android 3.0 Honeycomb to 4.2 Jelly Bean
 				return new Android17Instantiator<>(type);
@@ -84,11 +87,11 @@ public class StdInstantiatorStrategy extends BaseInstantiatorStrategy
 			// Android 4.3 until Android N
 			return new Android18Instantiator<>(type);
 		}
-		else if (PlatformDescription.isThisJVM(PlatformDescription.GNU))
+		else if (PlatformDescription.isThisJVM(GNU))
 		{
 			return new GCJInstantiator<>(type);
 		}
-		else if (PlatformDescription.isThisJVM(PlatformDescription.PERC))
+		else if (PlatformDescription.isThisJVM(PERC))
 		{
 			return new PercInstantiator<>(type);
 		}

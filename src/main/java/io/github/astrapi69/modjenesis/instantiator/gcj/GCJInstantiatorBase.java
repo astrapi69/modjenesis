@@ -70,5 +70,5 @@ public abstract class GCJInstantiatorBase<T> implements ObjectInstantiator<T>
 		initialize();
 	}
 
-	public abstract T newInstance(Object... initArgs);
+	public abstract T newInstance();
 }
