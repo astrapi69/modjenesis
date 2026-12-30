@@ -3,8 +3,8 @@ Copyright 2023 Asterios Raptis
 
 modjenesis is a modified copy of Objenesis, https://github.com/easymock/objenesis,
 and like it under the Apache License, Version 2.0, whose text is in the file LICENSE.
-The copy holds the state of commit 75698760f68518849f7249be1e840ceff32c1454 of
-2023-10-27, between the releases 3.3 and 3.4 of Objenesis.
+The copy holds the state of the release 3.6 of Objenesis of 2026-08-02, commit
+a2bc5a564bb955674b687e589ba2a1e1790ea5ae.
 
 What Asterios Raptis changed since 2023-11-02:
 
@@ -14,7 +14,7 @@ What Asterios Raptis changed since 2023-11-02:
 - the instantiators that only forward to the library objenesis-exotic are left out
 - the source is formatted in another way
 
-The notice of Objenesis, as its release 3.3 carries it:
+The notice of Objenesis, as its release 3.6 carries it:
 
 // ------------------------------------------------------------------
 // NOTICE file corresponding to the section 4d of The Apache License,
@@ -22,4 +22,4 @@ The notice of Objenesis, as its release 3.3 carries it:
 // ------------------------------------------------------------------
 
 Objenesis
-Copyright 2006-2022 Joe Walnes, Henri Tremblay, Leonardo Mesquita
+Copyright 2006-2026 Joe Walnes, Henri Tremblay, Leonardo Mesquita

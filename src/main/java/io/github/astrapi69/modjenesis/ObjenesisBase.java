@@ -1,5 +1,5 @@
 /*
- * Copyright 2006-2023 the original author or authors.
+ * Copyright 2006-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,8 +18,6 @@
  */
 package io.github.astrapi69.modjenesis;
 
-import java.util.concurrent.ConcurrentHashMap;
-
 import io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator;
 import io.github.astrapi69.modjenesis.strategy.InstantiatorStrategy;
 
@@ -36,7 +34,7 @@ public class ObjenesisBase implements Objenesis
 	protected final InstantiatorStrategy strategy;
 
 	/** Strategy cache. Key = Class, Value = InstantiatorStrategy */
-	protected ConcurrentHashMap<String, ObjectInstantiator<?>> cache;
+	private final ClassValue<ObjectInstantiator<?>> cache;
 
 	/**
 	 * Constructor allowing to pick a strategy and using cache
@@ -64,7 +62,14 @@ public class ObjenesisBase implements Objenesis
 			throw new IllegalArgumentException("A strategy can't be null");
 		}
 		this.strategy = strategy;
-		this.cache = useCache ? new ConcurrentHashMap<>() : null;
+		this.cache = useCache ? new ClassValue<ObjectInstantiator<?>>()
+		{
+			@Override
+			protected ObjectInstantiator<?> computeValue(Class<?> type)
+			{
+				return strategy.newInstantiatorOf(type);
+			}
+		} : null;
 	}
 
 	@Override
@@ -106,16 +111,6 @@ public class ObjenesisBase implements Objenesis
 		{
 			return strategy.newInstantiatorOf(clazz);
 		}
-		ObjectInstantiator<?> instantiator = cache.get(clazz.getName());
-		if (instantiator == null)
-		{
-			ObjectInstantiator<?> newInstantiator = strategy.newInstantiatorOf(clazz);
-			instantiator = cache.putIfAbsent(clazz.getName(), newInstantiator);
-			if (instantiator == null)
-			{
-				instantiator = newInstantiator;
-			}
-		}
-		return (ObjectInstantiator<T>)instantiator;
+		return (ObjectInstantiator<T>)cache.get(clazz);
 	}
 }

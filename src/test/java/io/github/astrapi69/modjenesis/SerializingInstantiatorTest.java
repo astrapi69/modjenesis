@@ -1,5 +1,5 @@
 /*
- * Copyright 2006-2023 the original author or authors.
+ * Copyright 2006-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,9 +19,13 @@
 package io.github.astrapi69.modjenesis;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.NotSerializableException;
+import java.io.Serializable;
+import java.lang.reflect.InaccessibleObjectException;
+import java.util.AbstractList;
 
 import org.junit.jupiter.api.Test;
 
@@ -42,6 +46,35 @@ public class SerializingInstantiatorTest
 		ObjenesisException exception = assertThrows(ObjenesisException.class,
 			() -> o.newInstance(Object.class));
 		assertEquals(exception.getCause().getClass(), NotSerializableException.class);
+	}
+
+	@Test
+	public void testConstructorOfTheJdkThatIsNotOpen()
+	{
+		ObjenesisSerializer o = new ObjenesisSerializer();
+		ObjenesisException exception = assertThrows(ObjenesisException.class,
+			() -> o.newInstance(NoElements.class));
+		assertEquals("Unable to access constructor, try adding --add-opens yyy/zzz=modjenesis.main",
+			exception.getMessage());
+		assertInstanceOf(InaccessibleObjectException.class, exception.getCause());
+	}
+
+	/** Deserialization calls the constructor of the superclass, which is protected */
+	private static class NoElements extends AbstractList<String> implements Serializable
+	{
+		private static final long serialVersionUID = 1L;
+
+		@Override
+		public String get(int index)
+		{
+			throw new IndexOutOfBoundsException(index);
+		}
+
+		@Override
+		public int size()
+		{
+			return 0;
+		}
 	}
 
 }

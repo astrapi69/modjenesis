@@ -31,7 +31,7 @@ No animals were harmed in the making of this library.
 ## License
 
 modjenesis is under the [Apache License, Version 2.0](LICENSE), as [Objenesis](https://github.com/easymock/objenesis) is,
-Copyright 2006-2023 the original author or authors, of which it is a modified copy. [NOTICE](NOTICE) names the origin and
+Copyright 2006-2026 the original author or authors, of which it is a modified copy. [NOTICE](NOTICE) names the origin and
 what was changed.
 
 The releases 1, 1.1 and 1.2 name only the MIT License. What they took over from Objenesis is under the Apache License,
