@@ -3,7 +3,9 @@ license {
     ext.year="$projectInceptionYear"
     ext.owner="$projectLeaderName"
     ignoreFailures = true
-    header rootProject.file("src/main/resources/LICENSE.txt")
+    // the files copied from Objenesis keep its header, which this one must not replace
+    skipExistingHeaders = true
+    header rootProject.file("gradle/license-header.txt")
     excludes(["**/README",
               "**/README.md",
               "**/LICENSE",

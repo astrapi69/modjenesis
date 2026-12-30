@@ -1,5 +1,12 @@
 import java.text.SimpleDateFormat
 
+// The Apache License, Version 2.0, section 4, asks for its text and the notice of Objenesis in every copy
+tasks.withType(Jar).configureEach {
+    metaInf {
+        from(rootProject.file("LICENSE"), rootProject.file("NOTICE"))
+    }
+}
+
 jar {
     manifest {
         attributes(

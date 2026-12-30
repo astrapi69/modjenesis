@@ -1,6 +1,8 @@
 
 test {
-    mustRunAfter(jar)
+    // LicenseTest reads the jar
+    dependsOn(jar)
+    systemProperty("modjenesis.jar", jar.archiveFile.get().asFile.path)
     useJUnitPlatform()
 }
 

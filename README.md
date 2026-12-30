@@ -7,14 +7,14 @@
 [![Open Issues](https://img.shields.io/github/issues/astrapi69/modjenesis.svg?style=flat)](https://github.com/astrapi69/modjenesis/issues)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.astrapi69/modjenesis)](https://central.sonatype.com/artifact/io.github.astrapi69/modjenesis)
 [![Javadocs](http://www.javadoc.io/badge/io.github.astrapi69/modjenesis.svg)](http://www.javadoc.io/doc/io.github.astrapi69/modjenesis)
-[![MIT License](http://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat)](http://opensource.org/licenses/MIT)
+[![Apache License 2.0](https://img.shields.io/badge/license-Apache--2.0-brightgreen.svg?style=flat)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Donate](https://img.shields.io/badge/donate-❤-ff2244.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GVBTWLRAZ7HB8)
 [![Hits Of Code](https://hitsofcode.com/github/astrapi69/modjenesis?branch=develop)](https://hitsofcode.com/github/astrapi69/modjenesis/view?branch=develop)
 
 </div>
 
-Modjenesis is a module for create java objects with reflection as java module.
-Initiate as a clone of objenesis and then modified to be deployed as a java module with JDK version 17.
+Modjenesis creates Java objects by reflection, without calling a constructor where the JVM allows it. It is a modified
+copy of [Objenesis](https://github.com/easymock/objenesis), made to be used as a Java module (`modjenesis.main`) with JDK 17.
 
 > Please support this project by simply putting a Github <a class="github-button" href="https://github.com/astrapi69/modjenesis" data-icon="octicon-star" aria-label="Star astrapi69/modjenesis on GitHub">
 > Star ⭐</a>
@@ -30,7 +30,12 @@ No animals were harmed in the making of this library.
 
 ## License
 
-The source code comes under the liberal MIT License, making modjenesis great for all types of applications.
+modjenesis is under the [Apache License, Version 2.0](LICENSE), as [Objenesis](https://github.com/easymock/objenesis) is,
+Copyright 2006-2023 the original author or authors, of which it is a modified copy. [NOTICE](NOTICE) names the origin and
+what was changed.
+
+The releases 1, 1.1 and 1.2 name only the MIT License. What they took over from Objenesis is under the Apache License,
+Version 2.0, in them too.
 
 ## gradle dependency
 
