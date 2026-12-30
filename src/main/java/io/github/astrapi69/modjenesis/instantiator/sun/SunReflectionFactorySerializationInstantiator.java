@@ -1,5 +1,5 @@
 /*
- * Copyright 2006-2023 the original author or authors.
+ * Copyright 2006-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -62,7 +62,20 @@ public class SunReflectionFactorySerializationInstantiator<T> implements ObjectI
 
 		mungedConstructor = SunReflectionFactoryHelper.newConstructorForSerialization(type,
 			nonSerializableAncestorConstructor);
-		mungedConstructor.setAccessible(true);
+		try
+		{
+			mungedConstructor.setAccessible(true);
+		}
+		catch (RuntimeException e)
+		{
+			if (e.getClass().getName().equals("java.lang.reflect.InaccessibleObjectException"))
+			{
+				throw new ObjenesisException(
+					"Unable to access constructor, try adding --add-opens yyy/zzz=modjenesis.main",
+					e);
+			}
+			throw e;
+		}
 	}
 
 	public T newInstance()

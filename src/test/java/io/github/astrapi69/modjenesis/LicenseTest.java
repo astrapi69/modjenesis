@@ -68,7 +68,7 @@ class LicenseTest
 				contentOf(jar, "META-INF/LICENSE"));
 			assertArrayEquals(Files.readAllBytes(Path.of("NOTICE")), notice);
 			assertTrue(new String(notice, StandardCharsets.UTF_8)
-				.contains("Copyright 2006-2022 Joe Walnes, Henri Tremblay, Leonardo Mesquita"));
+				.contains("Copyright 2006-2026 Joe Walnes, Henri Tremblay, Leonardo Mesquita"));
 		}
 	}
 

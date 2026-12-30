@@ -1,5 +1,5 @@
 /*
- * Copyright 2006-2023 the original author or authors.
+ * Copyright 2006-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,6 +19,7 @@
 package io.github.astrapi69.modjenesis;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -52,7 +53,11 @@ public class ObjenesisTest
 			"io.github.astrapi69.modjenesis.ObjenesisStd using io.github.astrapi69.modjenesis.strategy.StdInstantiatorStrategy without caching",
 			o.toString());
 
-		assertEquals(o.getInstantiatorOf(getClass()).newInstance().getClass(), getClass());
+		ObjectInstantiator<? extends ObjenesisTest> instantiator = o.getInstantiatorOf(getClass());
+		assertEquals(instantiator.newInstance().getClass(), getClass());
+		ObjectInstantiator<? extends ObjenesisTest> otherInstantiator = o
+			.getInstantiatorOf(getClass());
+		assertNotSame(instantiator, otherInstantiator);
 	}
 
 	@Test

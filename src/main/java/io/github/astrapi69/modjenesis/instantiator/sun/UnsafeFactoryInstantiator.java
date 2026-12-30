@@ -1,5 +1,5 @@
 /*
- * Copyright 2006-2023 the original author or authors.
+ * Copyright 2006-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ import io.github.astrapi69.modjenesis.instantiator.util.UnsafeUtils;
 import sun.misc.Unsafe;
 
 /**
- * Instantiates an object, WITHOUT calling it's constructor, using
+ * Instantiates an object, WITHOUT calling its constructor, using
  * {@code sun.misc.Unsafe.allocateInstance()}. Unsafe and its methods are implemented by most modern
  * JVMs.
  *

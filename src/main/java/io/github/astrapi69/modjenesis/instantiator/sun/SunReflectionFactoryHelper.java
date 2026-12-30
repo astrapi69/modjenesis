@@ -1,5 +1,5 @@
 /*
- * Copyright 2006-2023 the original author or authors.
+ * Copyright 2006-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,7 +29,7 @@ import io.github.astrapi69.modjenesis.instantiator.ObjectInstantiator;
 /**
  * Helper methods providing access to {@link sun.reflect.ReflectionFactory} via reflection, for use
  * by the {@link ObjectInstantiator}s that use it.
- * 
+ *
  * @author Henri Tremblay
  */
 @SuppressWarnings("restriction")
@@ -65,7 +65,17 @@ class SunReflectionFactoryHelper
 		}
 		catch (ClassNotFoundException e)
 		{
-			throw new ObjenesisException(e);
+			try
+			{
+				// try the more official version, which doesn't exist in Java 8
+				return Class.forName("jdk.internal.reflect.ReflectionFactory");
+			}
+			catch (ClassNotFoundException ex)
+			{
+				throw new ObjenesisException(
+					"You might need to add the unsupported module with --add-modules jdk.unsupported",
+					e);
+			}
 		}
 	}
 

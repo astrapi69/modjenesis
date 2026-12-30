@@ -50,8 +50,7 @@ class CachingAcrossClassLoadersTest
 			assertNotSame(classA, classB);
 
 			assertSame(classA, shared.newInstance(classA).getClass());
-			// the cache goes by the name of the class, so the object is one of the first class
-			assertSame(classA, shared.newInstance(classB).getClass());
+			assertSame(classB, shared.newInstance(classB).getClass());
 		}
 	}
 }
