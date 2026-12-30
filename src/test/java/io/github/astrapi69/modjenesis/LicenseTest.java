@@ -57,6 +57,18 @@ class LicenseTest
 	}
 
 	@Test
+	@DisplayName("every class of the library keeps the header of Objenesis, of which it is a copy")
+	void everyClass_keepsTheHeaderOfObjenesis() throws IOException
+	{
+		List<Path> classes = sources().stream().filter(source -> source.startsWith("src/main"))
+			.filter(source -> !source.endsWith("module-info.java")).toList();
+
+		assertTrue(classes.size() > 30, "only " + classes.size() + " classes were read");
+		assertEquals(List.of(),
+			classes.stream().filter(source -> !isOfObjenesis(headerOf(source))).toList());
+	}
+
+	@Test
 	@DisplayName("the jar carries the license and the notice of Objenesis")
 	void jar_carriesTheLicenseAndTheNotice() throws IOException
 	{
@@ -95,10 +107,14 @@ class LicenseTest
 
 	private static boolean isLicensed(final String header)
 	{
-		boolean ofObjenesis = header.contains("the original author or authors.")
-			&& header.contains("modified copy of the one in Objenesis");
 		return header.contains(LICENSED_UNDER_APACHE)
-			&& (ofObjenesis || header.contains("Asterios Raptis"));
+			&& (isOfObjenesis(header) || header.contains("Asterios Raptis"));
+	}
+
+	private static boolean isOfObjenesis(final String header)
+	{
+		return header.contains("the original author or authors.")
+			&& header.contains("modified copy of the one in Objenesis");
 	}
 
 	private static byte[] contentOf(final JarFile jar, final String name) throws IOException
