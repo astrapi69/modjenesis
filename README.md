@@ -14,7 +14,7 @@
 </div>
 
 Modjenesis creates Java objects by reflection, without calling a constructor where the JVM allows it. It is a modified
-copy of [Objenesis](https://github.com/easymock/objenesis), made to be used as a Java module (`modjenesis.main`) with JDK 17.
+copy of [Objenesis](https://github.com/easymock/objenesis), made to be used as a Java module (`modjenesis.main`).
 
 > Please support this project by simply putting a Github <a class="github-button" href="https://github.com/astrapi69/modjenesis" data-icon="octicon-star" aria-label="Star astrapi69/modjenesis on GitHub">
 > Star ⭐</a>
@@ -36,6 +36,10 @@ what was changed.
 
 The releases 1, 1.1 and 1.2 name only the MIT License. What they took over from Objenesis is under the Apache License,
 Version 2.0, in them too.
+
+## Running on JDK 25
+
+modjenesis 2.0 needs JDK 25 or later; the releases up to 1.2 ran on JDK 17 and later.
 
 ## How modjenesis follows Objenesis
 

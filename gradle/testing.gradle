@@ -1,9 +1,12 @@
-
 test {
     // LicenseTest reads the jar
     dependsOn(jar)
     systemProperty("modjenesis.jar", jar.archiveFile.get().asFile.path)
     useJUnitPlatform()
+}
+
+jacoco {
+    toolVersion = '0.8.16'
 }
 
 jacocoTestReport {
