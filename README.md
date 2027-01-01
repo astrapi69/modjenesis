@@ -49,6 +49,23 @@ The classes are the ones of Objenesis, in the state [NOTICE](NOTICE) names, and 
 hand and names the new state in NOTICE. What is modjenesis' own is `module-info.java` and the tests that Objenesis does
 not have.
 
+## Releasing
+
+A release leaves only from CI: `publish.yml` runs on a `RELEASE-*` tag, signs with the release subkey and uploads to the
+Central Portal, where the maintainer publishes it. In the order it is run:
+
+1. **One pull request** into `develop` with the CHANGELOG entry and `projectVersion` without `-SNAPSHOT`. The release
+   gate of the family then runs on its merge commit, with jobj-reflect built against it.
+2. **Tag the merge commit** with a tag `RELEASE-X.Y` that the maintainer signs, and push it. A pushed tag is never moved
+   or deleted; a failed run is run again on the same tag.
+3. **Verify on Central**: the jar, the POM, the `.module`, the `-sources.jar` and the `-javadoc.jar`, and the signature
+   of each.
+4. **GitHub release** from the CHANGELOG entry, a draft until every run of the tagged commit is green.
+5. **`main` follows the release**: `git push origin "RELEASE-X.Y^{commit}:main"`, never a force push. Afterwards
+   `git diff RELEASE-X.Y origin/main` is empty.
+6. **Open the next cycle**: `projectVersion` to the next `-SNAPSHOT` and `apiBaselineVersion` to the release just made,
+   so the build compares the public API with what is out.
+
 ## gradle dependency
 
 Replace the variable ${latestVersion} with the current latest version: [![Maven Central](https://img.shields.io/maven-central/v/io.github.astrapi69/modjenesis)](https://central.sonatype.com/artifact/io.github.astrapi69/modjenesis)
